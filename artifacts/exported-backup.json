@@ -1,0 +1,30 @@
+{
+  "app": "My Daily Planner",
+  "version": 2,
+  "exportedAt": "2026-11-02T16:24:39.341Z",
+  "tasks": [
+    {
+      "id": "fa429a76-a397-4a7d-9b26-224a75195bf6",
+      "title": "Morning walk",
+      "description": "",
+      "dueDate": "2026-11-02",
+      "dueTime": "",
+      "priority": "low",
+      "category": "personal",
+      "completed": true,
+      "createdAt": "2026-11-02T16:24:34.963Z"
+    },
+    {
+      "id": "aeebda0c-a399-4757-a20a-c26be502b208",
+      "title": "Submit assignment",
+      "description": "Database lab report for Sunday.",
+      "dueDate": "2026-11-02",
+      "dueTime": "09:00",
+      "priority": "high",
+      "category": "study",
+      "completed": false,
+      "createdAt": "2026-11-02T16:24:33.801Z"
+    }
+  ],
+  "notes": "Buy rice and lentils on Friday."
+}

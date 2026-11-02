@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f4f7f5" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23128f67'/%3E%3Cg fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='16' cy='16' r='5'/%3E%3Cpath d='M16 4v3M16 25v3M4 16h3M25 16h3M7.5 7.5l2 2M22.5 22.5l2 2M7.5 24.5l2-2M22.5 9.5l2-2'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <meta
+      name="description"
+      content="My Daily Planner — a simple, private daily task planner that keeps your tasks in your browser."
+    />
+    <title>My Daily Planner</title>
+    <script>
+      // Apply the saved theme before paint so a dark-mode reload does not flash light.
+      try {
+        if (localStorage.getItem('my-daily-planner:theme') === 'dark') {
+          document.documentElement.dataset.theme = 'dark'
+        }
+      } catch (error) {
+        /* storage unavailable: fall back to the default light theme */
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
