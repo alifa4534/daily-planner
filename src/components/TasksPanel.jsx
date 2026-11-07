@@ -67,7 +67,7 @@ export function TasksPanel({
     <section className="tasks-panel" aria-labelledby="tasks-heading">
       <div className="tasks-head">
         <div>
-          <h2 id="tasks-heading">Your tasks</h2>
+          <h2 id="tasks-heading">Your task list</h2>
           <p className="section-subtitle">
             {totalTasks === 0
               ? 'No tasks yet'

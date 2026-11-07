@@ -133,3 +133,146 @@ export const SearchIcon = (props) => (
     <path d="m16 16 4 4" />
   </Svg>
 )
+
+export const MenuIcon = (props) => (
+  <Svg {...props}>
+    <path d="M4 7h16M4 12h11M4 17h16" />
+  </Svg>
+)
+
+export const BellIcon = (props) => (
+  <Svg {...props}>
+    <path d="M18 9a6 6 0 0 0-12 0c0 6-2 7-2 7h16s-2-1-2-7" />
+    <path d="M10 20h4" />
+  </Svg>
+)
+
+export const HomeIcon = (props) => (
+  <Svg {...props}>
+    <path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+    <path d="M9 21v-7h6v7" />
+  </Svg>
+)
+
+export const TasksIcon = (props) => (
+  <Svg {...props}>
+    <rect x="4" y="4" width="16" height="16" rx="4" />
+    <path d="m8 12 2.5 2.5L16 9" />
+  </Svg>
+)
+
+export const TimerIcon = (props) => (
+  <Svg {...props}>
+    <circle cx="12" cy="13" r="8" />
+    <path d="M12 9v4l2.5 1.5M9 2h6" />
+  </Svg>
+)
+
+export const ChartIcon = (props) => (
+  <Svg {...props}>
+    <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />
+  </Svg>
+)
+
+export const UserIcon = (props) => (
+  <Svg {...props}>
+    <circle cx="12" cy="8" r="3.5" />
+    <path d="M5 20c.7-4 3.2-6 7-6s6.3 2 7 6" />
+  </Svg>
+)
+
+export const SettingsIcon = (props) => (
+  <Svg {...props}>
+    <circle cx="12" cy="12" r="3" />
+    <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4v-.2a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1a1.7 1.7 0 0 0 1.9.3A1.7 1.7 0 0 0 10 3V2.8h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z" />
+  </Svg>
+)
+
+export const HelpIcon = (props) => (
+  <Svg {...props}>
+    <circle cx="12" cy="12" r="9" />
+    <path d="M9.6 9a2.5 2.5 0 0 1 4.9.7c0 1.8-2.5 2-2.5 3.8M12 17.5v.1" />
+  </Svg>
+)
+
+export const BookIcon = (props) => (
+  <Svg {...props}>
+    <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5Z" />
+    <path d="M4 5.5v16M8 7h8M8 11h6" />
+  </Svg>
+)
+
+export const ExerciseIcon = (props) => (
+  <Svg {...props}>
+    <path d="M6.5 8.5v7M3.5 10v4M17.5 8.5v7M20.5 10v4M6.5 12h11" />
+  </Svg>
+)
+
+export const WaterIcon = (props) => (
+  <Svg {...props}>
+    <path d="M12 3.5c3.2 3.8 5.5 6.4 5.5 9.5a5.5 5.5 0 1 1-11 0c0-3.1 2.3-5.7 5.5-9.5Z" />
+  </Svg>
+)
+
+export const MeditationIcon = (props) => (
+  <Svg {...props}>
+    <circle cx="12" cy="5.5" r="2" />
+    <path d="M12 9v5M7 12c1.5 2 3 3 5 3s3.5-1 5-3M5 20c2-2.2 4.3-3 7-3s5 .8 7 3" />
+  </Svg>
+)
+
+export const FlameIcon = (props) => (
+  <Svg {...props}>
+    <path d="M12 3c1 4-3 5-3 9a3 3 0 0 0 6 0c0-1.2-.4-2-1-3 3 1 4 3.4 4 6a6 6 0 0 1-12 0c0-4.5 4-7 6-12Z" />
+  </Svg>
+)
+
+export const PlayIcon = (props) => (
+  <Svg {...props}>
+    <path d="m9 6 9 6-9 6Z" />
+  </Svg>
+)
+
+export const PauseIcon = (props) => (
+  <Svg {...props}>
+    <path d="M9 6v12M15 6v12" />
+  </Svg>
+)
+
+export const ResetIcon = (props) => (
+  <Svg {...props}>
+    <path d="M4 5v5h5" />
+    <path d="M5.5 14a7 7 0 1 0 .8-7L4 10" />
+  </Svg>
+)
+
+export const ChevronRightIcon = (props) => (
+  <Svg {...props}>
+    <path d="m9 5 7 7-7 7" />
+  </Svg>
+)
+
+export const ChevronLeftIcon = (props) => (
+  <Svg {...props}>
+    <path d="m15 5-7 7 7 7" />
+  </Svg>
+)
+
+export const ChevronDownIcon = (props) => (
+  <Svg {...props}>
+    <path d="m6 9 6 6 6-6" />
+  </Svg>
+)
+
+export const ArrowRightIcon = (props) => (
+  <Svg {...props}>
+    <path d="M4 12h15M14 7l5 5-5 5" />
+  </Svg>
+)
+
+export const SparkleIcon = (props) => (
+  <Svg {...props}>
+    <path d="M12 3v4M12 17v4M5 12H3M21 12h-2M7 7 5.5 5.5M18.5 18.5 17 17M17 7l1.5-1.5M5.5 18.5 7 17" />
+    <circle cx="12" cy="12" r="2.5" />
+  </Svg>
+)

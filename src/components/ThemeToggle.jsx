@@ -7,14 +7,14 @@ export function ThemeToggle({ theme, onToggle }) {
   return (
     <button
       type="button"
-      className="theme-toggle"
+      className="round-button theme-toggle"
       onClick={onToggle}
       aria-pressed={isDark}
       aria-label={`Switch to ${nextLabel} mode`}
       title={`Switch to ${nextLabel} mode`}
     >
-      {isDark ? <SunIcon size={15} /> : <MoonIcon size={15} />}
-      <span>{isDark ? 'Light' : 'Dark'}</span>
+      {isDark ? <SunIcon size={17} /> : <MoonIcon size={17} />}
+      <span className="sr-only">{isDark ? 'Light' : 'Dark'} mode</span>
     </button>
   )
 }
