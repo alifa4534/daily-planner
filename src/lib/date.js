@@ -1,5 +1,8 @@
-// Date helpers tuned for a Bangladesh audience: day-month-year order,
-// 12-hour clock with AM/PM, and Sunday as the first day of the week.
+// Date helpers tuned for a Bangladesh audience: day-month-year order and a
+// 12-hour clock by default. Clock and week-start preferences are stored
+// separately and can be changed in Settings.
+
+import { loadPreferences } from './preferences.js'
 
 const DAY_MS = 24 * 60 * 60 * 1000
 
@@ -61,24 +64,33 @@ export function formatShortDate(isoDate) {
   }).format(date)
 }
 
-/** "2:30 PM" */
-export function formatTime(value) {
+/** "2:30 PM" by default, or "14:30" when the 24-hour preference is active. */
+export function formatTime(value, timeFormat = loadPreferences().timeFormat) {
   if (!value || !isValidTime(value)) return ''
   const [hours, minutes] = value.split(':').map(Number)
+  if (timeFormat === '24h') {
+    return `${String(hours).padStart(2, '0')}:${String(minutes).padStart(2, '0')}`
+  }
   const suffix = hours >= 12 ? 'PM' : 'AM'
   const hour12 = hours % 12 === 0 ? 12 : hours % 12
   return `${hour12}:${String(minutes).padStart(2, '0')} ${suffix}`
 }
 
-export function startOfWeekSunday(date = new Date()) {
+export function startOfWeek(date = new Date(), weekStartsOn = 0) {
   const start = new Date(date.getFullYear(), date.getMonth(), date.getDate())
-  start.setDate(start.getDate() - start.getDay())
+  const offset = (start.getDay() - (weekStartsOn === 1 ? 1 : 0) + 7) % 7
+  start.setDate(start.getDate() - offset)
   return start
 }
 
-/** Seven days (Sunday → Saturday) for the week containing `date`. */
-export function getWeekDays(date = new Date()) {
-  const start = startOfWeekSunday(date)
+/** Kept for callers that explicitly want a Sunday-based week. */
+export function startOfWeekSunday(date = new Date()) {
+  return startOfWeek(date, 0)
+}
+
+/** Seven days starting on the saved preference (Sunday by default). */
+export function getWeekDays(date = new Date(), weekStartsOn = loadPreferences().weekStartsOn) {
+  const start = startOfWeek(date, weekStartsOn)
   return Array.from({ length: 7 }, (_, index) => {
     const day = new Date(start)
     day.setDate(start.getDate() + index)
@@ -122,6 +134,14 @@ export function isOverdue(task) {
   const due = new Date(date)
   due.setHours(h, m, 0, 0)
   return due.getTime() < Date.now()
+}
+
+export const WEEKDAY_SHORT = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']
+
+/** Weekday column labels in the user's preferred order. */
+export function getWeekdayLabels(weekStartsOn = loadPreferences().weekStartsOn) {
+  const offset = weekStartsOn === 1 ? 1 : 0
+  return Array.from({ length: 7 }, (_, index) => WEEKDAY_SHORT[(index + offset) % 7])
 }
 
 export function greetingForHour(hour = new Date().getHours()) {

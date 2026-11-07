@@ -30,5 +30,5 @@ export function applyTheme(theme) {
   else root.removeAttribute('data-theme')
 
   const meta = document.querySelector('meta[name="theme-color"]')
-  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0c1511' : '#f3f7f4')
+  if (meta) meta.setAttribute('content', theme === 'dark' ? '#0f1712' : '#f2f5ec')
 }

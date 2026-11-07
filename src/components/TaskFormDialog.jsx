@@ -5,19 +5,19 @@ import { todayISO } from '../lib/date.js'
 
 const PRIORITY_LABELS = { high: 'High', medium: 'Medium', low: 'Low' }
 
-function getInitialForm(task) {
+function getInitialForm(task, defaultDate) {
   return {
     title: task?.title ?? '',
     description: task?.description ?? '',
-    dueDate: task?.dueDate ?? todayISO(),
+    dueDate: task?.dueDate ?? defaultDate ?? todayISO(),
     dueTime: task?.dueTime ?? '',
     priority: task?.priority ?? 'medium',
     category: task?.category ?? '',
   }
 }
 
-export function TaskFormDialog({ task, onSave, onClose }) {
-  const [form, setForm] = useState(() => getInitialForm(task))
+export function TaskFormDialog({ task, defaultDate, onSave, onClose }) {
+  const [form, setForm] = useState(() => getInitialForm(task, defaultDate))
   const [error, setError] = useState('')
   const titleRef = useRef(null)
   const isEditing = Boolean(task)
