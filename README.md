@@ -3,6 +3,12 @@
 A simple, private daily task planner for students, freelancers and everyday users in Bangladesh.
 All tasks and notes are stored in the browser with `localStorage` — no accounts, backend, or external APIs.
 
+## Live demo
+
+A production build of this project is deployed at:
+
+<https://site-ca068f547faa4a3596ff816c0634224e.freebuff.page/>
+
 ## Features
 
 - Mobile-first dashboard with a time-aware greeting, full date, motivational line, notification panel and light/dark control
@@ -26,14 +32,31 @@ All tasks and notes are stored in the browser with `localStorage` — no account
 - Installable PWA with a web app manifest, app icons, a service worker, offline support, and an Install button (native prompt where supported, iPhone instructions elsewhere)
 - Responsive mobile app shell and desktop sidebar using the same visual language, keyboard-friendly dialogs and reduced-motion support
 
+## Prerequisites
+
+- **Node.js** `^20.19.0 || >=22.12.0` — the engine range declared by Vite 7 and
+  `@vitejs/plugin-react` 5.
+- **npm**, bundled with Node.js.
+
+The verified clean build for this version ran on **Node 26.13.0 / npm 11.20.0**. The lower bounds
+are the toolchain's declared requirement and were not themselves exercised. [HOWTOSETUP.md](HOWTOSETUP.md)
+has the full clean-machine guide, deployment steps and troubleshooting.
+
 ## Run locally
 
 ```bash
-npm install
+npm ci           # reproducible install from package-lock.json
 npm run dev      # http://localhost:3000
 npm run build    # production build in dist/
-npm run preview  # preview the production build (http://localhost:4173)
+npm run preview  # serve the production build at http://localhost:4173
 ```
+
+Prefer `npm ci`, which installs exactly the versions in `package-lock.json`. `npm install` also
+works but may resolve newer minor versions, which changes the generated asset file names.
+
+There is **no `npm start` script** — the available scripts are `dev`, `build` and `preview`.
+`npm run preview` is only for checking a production build locally; real hosting serves the
+generated `dist/` directory from a static host or web server (see [Deploy](#deploy)).
 
 The service worker is only registered in a production build. `npm run dev` deliberately skips it
 so cached responses never interfere with Vite hot reload.
@@ -158,21 +181,67 @@ and when the app becomes visible again. Opening the installed app after an updat
 build; the old cached version is removed. Clearing site data also clears the offline cache, just
 like clearing localStorage.
 
+## Technical details
+
+| Item | Value |
+| --- | --- |
+| Framework | React 19.3.1 with React DOM 19.3.1 (`^19.1.1` in `package.json`) |
+| Build tool | Vite 7.3.7 (`^7.1.0`) with `@vitejs/plugin-react` 5.2.0, plus the service-worker plugin in `vite.config.js` |
+| Language | JavaScript + JSX, plain CSS (no TypeScript) |
+| Fonts | Self-hosted via `@fontsource/dm-sans` and `@fontsource/fraunces` 5.3.0 |
+| Storage | Browser `localStorage` only |
+| Database | None — no tables |
+| Authentication | None — single local user, no accounts |
+| Backend | None |
+| Environment variables | None |
+| External APIs | None |
+| Views | 10 — Home, Tasks, Timer, Stats, Profile, Calendar, Quick Notes, Backup & Restore, Settings, Help & Support |
+| PWA | Manifest, four icons, build-generated service worker and `offline.html` |
+| Hosting | Static files over HTTPS (required for the service worker) |
+
 ## Deploy
 
-The app is a static Vite build, so it can be hosted anywhere:
+The app builds to a static site — no server process, database, environment variable or backend is
+involved. Build once and serve `dist/` over HTTPS:
 
 ```bash
 npm ci
 npm run build
 ```
 
-Then upload the contents of `dist/` to a static host (Netlify, Cloudflare Pages, Vercel, GitHub Pages,
-or any web server). No environment variables or backend are required. Service workers require
-HTTPS on a real host (localhost is treated as secure). The manifest and service worker currently
-use root-relative URLs, so deploy at a domain root unless you also update those paths. If you host
-it under a sub-path, adjust the manifest `start_url`/`scope`/icon paths and the service worker
-registration/scope alongside Vite's `base`.
+Two deployment routes are supported. Neither needs provider-specific configuration from this
+repository, and no specific provider setup has been tested for this project.
+
+### Route 1 — Managed static hosting
+
+Cloudflare Pages, Netlify, Vercel, GitHub Pages and similar hosts build and serve static output.
+
+1. Run `npm ci`, then `npm run build`.
+2. Deploy the generated `dist/` directory — upload it, or point the provider at the repository with
+   build command `npm run build` and output directory `dist`.
+3. Serve the site over **HTTPS**.
+4. Publish at the **domain root**, because the manifest and service worker use root-relative paths.
+5. No environment variables, server runtime, functions or database are required.
+
+No SPA rewrite or catch-all rule is needed: view navigation is hash-based (`#tasks`, `#calendar`, …),
+so there are no server-side routes.
+
+### Route 2 — Self-hosted static web server
+
+nginx or Apache on a VPS, or any static file server on a machine you control.
+
+1. Run `npm ci`, then `npm run build`.
+2. Copy the contents of `dist/` to the web server's document root, for example
+   `sudo mkdir -p /var/www/my-daily-planner && sudo cp -r dist/. /var/www/my-daily-planner/`.
+3. Serve that directory with nginx, Apache or another static web server, with HTTPS enabled.
+4. Confirm `/`, `/sw.js`, `/manifest.webmanifest`, `/offline.html` and `/icons/*` return 200, and
+   that `.webmanifest`, `.js`, `.css` and `.woff2` are served with standard MIME types.
+5. To release an update, rebuild and copy the new `dist/` over the old files.
+
+Service workers require HTTPS on a real host (localhost is treated as secure). Root-relative URLs
+mean both routes must serve the app from the domain root; hosting under a sub-path would require
+updating the manifest `start_url`/`scope`/icon paths and the service worker registration/scope
+alongside Vite's `base`. Step-by-step setup and troubleshooting: [HOWTOSETUP.md](HOWTOSETUP.md).
 
 ## Tests (optional)
 
