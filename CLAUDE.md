@@ -12,10 +12,12 @@ npm ci                 # reproducible install (Node ^20.19.0 || >=22.12.0)
 npm run dev            # http://localhost:3000 (dev server, no service worker)
 npm run build          # dist/ (72 modules)
 npm run preview        # serve dist/ at http://localhost:4173
+npm test               # node --test tests/ (unit tests, no extra install)
 ```
 
-No `start`, lint or unit-test script exists. Playwright is optional (`npm install --no-save
-playwright`, then `node scripts/e2e.mjs` / `node scripts/pwa.mjs`) and must never be committed.
+There is no `start` or lint script. Unit tests run on Node's built-in test runner over `tests/` and
+must stay dependency-free. Playwright is optional (`npm install --no-save playwright`, then
+`node scripts/e2e.mjs` / `node scripts/pwa.mjs`) and must never be committed.
 
 ## Layout
 

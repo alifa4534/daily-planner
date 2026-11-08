@@ -20,7 +20,7 @@ Live demo: <https://site-ca068f547faa4a3596ff816c0634224e.freebuff.page/>
 | Vite | 7.3.7 (`^7.1.0`) |
 | `@vitejs/plugin-react` | 5.2.0 (`^5.0.0`) |
 | Fonts | `@fontsource/dm-sans`, `@fontsource/fraunces` (both 5.3.0) |
-| Language | JavaScript + JSX, plain CSS. **No TypeScript, no CSS modules, no router library, no state library, no test framework in `package.json`.** |
+| Language | JavaScript + JSX, plain CSS. **No TypeScript, no CSS modules, no router library, no state library.** Unit tests use Node's built-in `node:test` runner — no test framework dependency. |
 
 Node requirement (from Vite): `^20.19.0 || >=22.12.0`.
 
@@ -42,6 +42,8 @@ src/components/Icons.jsx      all inline SVG icons
 src/hooks/useFocusTimer.js    timestamp-based countdown, persistence, completion
 src/lib/                pure logic + storage: date.js, tasks.js, habits.js, focus.js,
                         profile.js, preferences.js, theme.js, pwa.js
+tests/                  node:test unit tests for the pure logic (npm test)
+docs/                   product datasheet + README screenshots
 scripts/e2e.mjs         optional Playwright smoke test (not an app dependency)
 scripts/pwa.mjs         optional Playwright PWA/offline checks, expects preview on port 4173
 scripts/generate-icons.mjs  regenerates public/icons from one SVG design
@@ -54,9 +56,11 @@ npm ci                 # reproducible install (preferred)
 npm run dev            # dev server, http://localhost:3000, no service worker
 npm run build          # production build into dist/ (72 modules, ~2s)
 npm run preview        # serve dist/ locally, http://localhost:4173
+npm test               # node --test tests/ (unit tests, no extra install)
 ```
 
-There is **no** `start` script, no lint script and no unit-test script. Do not add one unless asked.
+There is **no** `start` script and no lint script. Unit tests run on `node:test`; keep them
+dependency-free and do not introduce a test framework unless asked.
 
 ## Testing / verification expectations
 

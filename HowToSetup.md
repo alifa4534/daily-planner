@@ -61,8 +61,12 @@ public/               # manifest, icons, offline.html (copied to dist as-is)
 pwa/sw.js             # service-worker template; the build injects the precache list
 src/                  # React application source
 scripts/              # optional Playwright test/utility scripts (not app dependencies)
+tests/                # node:test unit tests for the pure logic (npm test)
+docs/                 # product datasheet and screenshots used by the README
 README.md             # product documentation
-HOWTOSETUP.md         # this file
+HowToSetup.md         # this file
+CHANGELOG.md          # release history (starts at 1.0.0)
+LICENSE-NOTE.md       # proprietary licence position and third-party licences
 AGENTS.md, CLAUDE.md  # guidance for AI coding agents
 ```
 
@@ -414,7 +418,10 @@ sha256sum dist/assets/index-*.js dist/assets/index-*.css
 # 141f9ab60a2908231fbe38ef5e8e020c5dca71590c254e914e02c7ec0f68c68b  (JS, 316,455 bytes)
 # cb3978eb620041c37dc24a4681338275bd5206bf7bdbf93384d9c067bd4aa2c1  (CSS, 64,407 bytes)
 
-# 7. Production preview responds
+# 7. Unit tests pass (no extra install needed)
+npm test                     # node --test tests/ → all tests pass
+
+# 8. Production preview responds
 npm run preview -- --port 4173 --strictPort &
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:4173/                    # 200
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:4173/sw.js               # 200
@@ -456,7 +463,48 @@ node scripts/generate-icons.mjs
 
 ---
 
-## 13. Reference
+## 13. Unit tests
+
+`npm test` runs Node's built-in test runner over `tests/`. No test framework is installed and
+nothing is stubbed out — the tests import the real modules from `src/lib/`.
+
+```bash
+npm test        # node --test tests/
+```
+
+| File | Covers |
+| --- | --- |
+| `tests/tasks.test.js` | Category normalisation, task normalisation, `parseImport` (version 2 envelope, legacy bare array, unknown category, invalid task rejection, oversized backups), `buildExport`, `countByFilter`, `selectTasks` filters and sorting |
+| `tests/habits.test.js` | Check-in toggling, `habitStreak` (including the yesterday-continuation rule), `habitBestStreak`, `habitWeekCount`, totals and perfect days |
+| `tests/date.test.js` | `toISODate`/`parseISODate` round trips and invalid dates, time validation and 12/24-hour formatting, week boundaries, relative due dates, greeting boundaries and overdue detection |
+
+These run on Node alone, in a clean checkout, with no network access and no browser.
+
+---
+
+## 14. Branding
+
+The product name appears in a few fixed places. Change all of them together so the app, the
+installed icon and the browser tab agree:
+
+| What | Where |
+| --- | --- |
+| Browser tab title | `index.html` → `<title>My Daily Planner</title>` |
+| iOS home-screen name | `index.html` → `<meta name="apple-mobile-web-app-title">` |
+| Installed app name | `public/manifest.webmanifest` → `name`, `short_name`, `description` |
+| Sidebar and drawer branding | `src/components/AppSidebar.jsx`, `src/components/Drawer.jsx` (the visible product name and tagline) |
+| Icon artwork | `scripts/generate-icons.mjs` (one SVG design) → `node scripts/generate-icons.mjs` rewrites `public/icons/*.png` |
+| Brand and surface colours | `src/styles/base.css` design tokens (`--brand`, `--brand-deep`, `--brand-mid`, `--surface`, `--bg`); dark mode values live in the same file under `[data-theme='dark']` |
+| Theme colour for the browser and the installed app | `public/manifest.webmanifest` → `theme_color` and `background_color`; `index.html` → `<meta name="theme-color">` and the `theme-color` fallbacks |
+
+`theme_color` and `background_color` are shipped as-is from `public/`, so they are not derived from
+the CSS tokens — update both files when the palette changes. After any change to `index.html`,
+`public/` or the styles, run `npm run build` and refresh the hashes in section 12, because the
+asset filenames and the service-worker cache name change.
+
+---
+
+## 15. Reference
 
 - Live demo: <https://site-ca068f547faa4a3596ff816c0634224e.freebuff.page/>
 - Product documentation: [README.md](README.md)
