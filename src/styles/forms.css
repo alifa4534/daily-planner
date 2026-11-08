@@ -7,7 +7,7 @@
   align-items: flex-end;
   justify-content: center;
   padding: 12px;
-  background: rgba(10, 22, 14, 0.44);
+  background: rgba(15, 23, 42, 0.45);
   backdrop-filter: blur(3px);
   animation: fade-in 0.18s ease both;
 }
@@ -127,9 +127,9 @@
 .field input:focus,
 .field select:focus,
 .field textarea:focus {
-  border-color: var(--brand-mid);
+  border-color: var(--brand);
   background: var(--surface);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 9%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--brand) 12%, transparent);
 }
 
 .field input::placeholder,
