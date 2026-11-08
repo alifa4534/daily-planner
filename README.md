@@ -9,6 +9,39 @@ A production build of this project is deployed at:
 
 <https://site-ca068f547faa4a3596ff816c0634224e.freebuff.page/>
 
+No login, no account, and no demo credentials are required — the demo opens straight into the
+planner and stores its data in your own browser. A one-page summary is available in the
+[product datasheet](docs/datasheet.md).
+
+## Headline features
+
+1. **Habit streaks** — four daily habits with seven-day dots, weekly counts, current and best
+   streaks, and perfect-day tracking.
+2. **Timestamp-safe focus timer** — a 25-minute session driven by an absolute end time, so reloads,
+   background tabs and device sleep are reconciled against the real clock.
+3. **Derived stats and achievements** — completion rate, focus totals, best habit streak, weekly
+   chart and milestones computed at render time from the stored records.
+4. **Month calendar with task indicators** — every day with tasks is dotted, days whose tasks are
+   all complete are filled, and the selected day's task list sits alongside.
+5. **Legacy-compatible JSON backup/restore** — export the version 2 envelope, import it or a bare
+   legacy task array, with validation and a confirmation before data is replaced.
+
+## Screenshots
+
+Real captures of version 1.0.0 at 1440 px wide, light theme, with sample data.
+
+| Habit streaks — Home | Timestamp-safe focus timer |
+| --- | --- |
+| ![Home dashboard with task list and habit streak cards](docs/screenshots/home-habit-streaks-1440.png) | ![Focus timer with circular countdown](docs/screenshots/focus-timer-1440.png) |
+
+| Derived stats and achievements | Month calendar with task indicators |
+| --- | --- |
+| ![Stats overview with completion ring, weekly chart and habit check-ins](docs/screenshots/stats-1440.png) | ![Month calendar with task dots and the selected day list](docs/screenshots/calendar-1440.png) |
+
+| Legacy-compatible JSON backup/restore |
+| --- |
+| ![Backup and restore page with export and import controls](docs/screenshots/backup-1440.png) |
+
 ## Features
 
 - Mobile-first dashboard with a time-aware greeting, full date, motivational line, notification panel and light/dark control
@@ -39,7 +72,7 @@ A production build of this project is deployed at:
 - **npm**, bundled with Node.js.
 
 The verified clean build for this version ran on **Node 26.13.0 / npm 11.20.0**. The lower bounds
-are the toolchain's declared requirement and were not themselves exercised. [HOWTOSETUP.md](HOWTOSETUP.md)
+are the toolchain's declared requirement and were not themselves exercised. [HowToSetup.md](HowToSetup.md)
 has the full clean-machine guide, deployment steps and troubleshooting.
 
 ## Run locally
@@ -54,7 +87,7 @@ npm run preview  # serve the production build at http://localhost:4173
 Prefer `npm ci`, which installs exactly the versions in `package-lock.json`. `npm install` also
 works but may resolve newer minor versions, which changes the generated asset file names.
 
-There is **no `npm start` script** — the available scripts are `dev`, `build` and `preview`.
+There is **no `npm start` script** — the available scripts are `dev`, `build`, `preview` and `test`.
 `npm run preview` is only for checking a production build locally; real hosting serves the
 generated `dist/` directory from a static host or web server (see [Deploy](#deploy)).
 
@@ -122,6 +155,13 @@ src/
 scripts/e2e.mjs             # Optional Playwright smoke test for the core flows
 scripts/pwa.mjs             # Optional Playwright checks for manifest, install, offline, updates
 scripts/generate-icons.mjs  # Regenerates public/icons from one SVG design
+tests/
+  tasks.test.js             # node:test coverage for import, validation, filters and sorting
+  habits.test.js            # node:test coverage for streaks and weekly counts
+  date.test.js              # node:test coverage for date, greeting and due-date helpers
+docs/
+  datasheet.md              # One-page product datasheet
+  screenshots/              # Current desktop screenshots used in this README
 ```
 
 ## Data
@@ -241,9 +281,21 @@ nginx or Apache on a VPS, or any static file server on a machine you control.
 Service workers require HTTPS on a real host (localhost is treated as secure). Root-relative URLs
 mean both routes must serve the app from the domain root; hosting under a sub-path would require
 updating the manifest `start_url`/`scope`/icon paths and the service worker registration/scope
-alongside Vite's `base`. Step-by-step setup and troubleshooting: [HOWTOSETUP.md](HOWTOSETUP.md).
+alongside Vite's `base`. Step-by-step setup and troubleshooting: [HowToSetup.md](HowToSetup.md).
 
-## Tests (optional)
+## Unit tests
+
+The pure logic has real unit tests built on Node's own test runner — no test dependency is added:
+
+```bash
+npm test        # node --test tests/
+```
+
+They cover task import validation (`parseImport` for the version 2 envelope, the legacy bare
+array, unknown categories and invalid tasks), filter counts and sorting, habit streak and weekly
+count calculations, and the date, greeting, week-boundary, time-format and overdue helpers.
+
+## Tests (optional browser checks)
 
 The smoke test drives a real browser through all five tabs, the hamburger menu, task
 add/edit/delete/complete, filters, search, category filtering, habits, focus timer controls and
@@ -282,3 +334,11 @@ To regenerate the PNG icons after changing the icon design:
 ```bash
 node scripts/generate-icons.mjs
 ```
+
+## Licence
+
+My Daily Planner is proprietary software — **all rights reserved**. It is not released under an
+open-source licence; copying, redistributing or reselling the project requires written permission
+from the owner. Bundled third-party packages keep their own licences (React and the build tools
+are MIT; the DM Sans and Fraunces font files are SIL OFL 1.1). The full statement is in
+[LICENSE-NOTE.md](LICENSE-NOTE.md).
