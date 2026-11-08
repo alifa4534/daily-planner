@@ -1,46 +1,47 @@
 :root {
   color-scheme: light;
-  --bg: #f2f5ec;
-  --bg-deep: #e8eee2;
-  --surface: #fffefa;
-  --surface-2: #f7f9f2;
-  --surface-3: #eef3e9;
-  --ink: #1a2a21;
-  --ink-soft: #415348;
-  --muted: #78877d;
-  --line: #e5ebdf;
-  --line-strong: #d7e0d0;
-  --brand: #2f7054;
-  --brand-deep: #174a35;
-  --brand-mid: #448267;
-  --brand-soft: #e4f0e7;
-  --on-brand: #f8fcf8;
-  --lime: #dcec9a;
-  --lime-soft: #f1f7d8;
-  --danger: #b44b45;
-  --danger-soft: #fbeceb;
-  --amber: #a56a2c;
-  --amber-soft: #fbf0e2;
-  --sky: #3f728b;
-  --sky-soft: #e4eff5;
-  --lavender: #6b5a91;
-  --lavender-soft: #eee9f7;
-  --tone-mint-bg: #e0efe5;
-  --tone-mint-ink: #26674b;
-  --tone-peach-bg: #f9e8d9;
-  --tone-peach-ink: #9a5d35;
-  --tone-sky-bg: #e1eef5;
-  --tone-sky-ink: #2f6a84;
-  --tone-lavender-bg: #eae4f6;
-  --tone-lavender-ink: #5f4d86;
-  --leaf-fill: #dbe9cf;
-  --leaf-line: #88a678;
-  --sun-soft: #efd492;
-  --shadow-sm: 0 1px 2px rgba(29, 53, 38, 0.04), 0 4px 14px rgba(29, 53, 38, 0.035);
-  --shadow-md: 0 12px 34px rgba(29, 53, 38, 0.08);
-  --shadow-lg: 0 24px 60px rgba(20, 40, 28, 0.16);
-  --focus-from: #1b5841;
-  --focus-to: #0d3a2b;
+  --bg: #f8faf9;
+  --bg-deep: #eef2f0;
+  --surface: #ffffff;
+  --surface-2: #f7f9f8;
+  --surface-3: #eef2f1;
+  --ink: #111827;
+  --ink-soft: #374151;
+  --muted: #64748b;
+  --line: #e5e7eb;
+  --line-subtle: #f1f5f9;
+  --line-strong: #d1d5db;
+  --brand: #047857;
+  --brand-deep: #065f46;
+  --brand-mid: #10b981;
+  --brand-soft: #ecfdf5;
+  --on-brand: #ffffff;
+  --accent-on-dark: #6ee7b7;
+  --accent-soft: #d1fae5;
+  --danger: #d32020;
+  --danger-soft: #fef2f2;
+  --amber: #b45309;
+  --amber-soft: #fffbeb;
+  --sky: #2563eb;
+  --sky-soft: #eff6ff;
+  --lavender: #7c3aed;
+  --lavender-soft: #f5f3ff;
+  --tone-mint-bg: #ecfdf5;
+  --tone-mint-ink: #047857;
+  --tone-peach-bg: #fff8f0;
+  --tone-peach-ink: #b45309;
+  --tone-sky-bg: #f4f9ff;
+  --tone-sky-ink: #1d4ed8;
+  --tone-lavender-bg: #f9f7ff;
+  --tone-lavender-ink: #6d28d9;
+  --leaf-fill: #d1fae5;
+  --leaf-line: #34d399;
+  --sun-soft: #fcd34d;
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 14px rgba(15, 23, 42, 0.04);
+  --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.07);
+  --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.14);
+  --focus-from: #047857;
+  --focus-to: #064e3b;
   --radius-xl: 26px;
   --radius-lg: 20px;
   --radius-md: 16px;
@@ -51,47 +52,48 @@
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --bg: #0f1712;
-  --bg-deep: #0a110d;
-  --surface: #17231c;
-  --surface-2: #1c2b22;
-  --surface-3: #22342a;
-  --ink: #eff5ed;
-  --ink-soft: #c6d5c9;
-  --muted: #94a79a;
-  --line: #293c30;
-  --line-strong: #385041;
-  --brand: #93cbaa;
-  --brand-deep: #c8e7d5;
-  --brand-mid: #a4d7b8;
-  --brand-soft: #22392b;
-  --on-brand: #0d2016;
-  --lime: #d4e88d;
-  --lime-soft: #2c3d21;
-  --danger: #e58b84;
-  --danger-soft: #3b2321;
-  --amber: #e2b078;
-  --amber-soft: #382b1d;
-  --sky: #9bc8dd;
-  --sky-soft: #1d3038;
-  --lavender: #bfaee3;
-  --lavender-soft: #2a2338;
-  --tone-mint-bg: #21382b;
-  --tone-mint-ink: #a8d9bd;
-  --tone-peach-bg: #3a2c21;
-  --tone-peach-ink: #ecc09a;
-  --tone-sky-bg: #1e3039;
-  --tone-sky-ink: #a6cfe2;
-  --tone-lavender-bg: #2b2639;
-  --tone-lavender-ink: #cbbae9;
-  --leaf-fill: #293b2b;
-  --leaf-line: #759574;
-  --sun-soft: #7b6531;
+  --bg: #0b1210;
+  --bg-deep: #080d0b;
+  --surface: #131c18;
+  --surface-2: #18231e;
+  --surface-3: #1f2c26;
+  --ink: #eef4f0;
+  --ink-soft: #c3d0c8;
+  --muted: #93a39a;
+  --line: #26332c;
+  --line-subtle: #1a231e;
+  --line-strong: #35463c;
+  --brand: #34d399;
+  --brand-deep: #6ee7b7;
+  --brand-mid: #10b981;
+  --brand-soft: #102b22;
+  --on-brand: #052e21;
+  --accent-on-dark: #6ee7b7;
+  --accent-soft: #12352a;
+  --danger: #f87171;
+  --danger-soft: #3a1d1d;
+  --amber: #fbbf24;
+  --amber-soft: #382c14;
+  --sky: #93c5fd;
+  --sky-soft: #1c2b3f;
+  --lavender: #c4b5fd;
+  --lavender-soft: #282140;
+  --tone-mint-bg: #0f2a20;
+  --tone-mint-ink: #6ee7b7;
+  --tone-peach-bg: #2a2114;
+  --tone-peach-ink: #fcd34d;
+  --tone-sky-bg: #16202d;
+  --tone-sky-ink: #93c5fd;
+  --tone-lavender-bg: #201b2e;
+  --tone-lavender-ink: #c4b5fd;
+  --leaf-fill: #143229;
+  --leaf-line: #4b8f74;
+  --sun-soft: #7a5c1e;
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.18);
   --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.32);
   --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.48);
-  --focus-from: #204d39;
-  --focus-to: #0d2a1f;
+  --focus-from: #08664f;
+  --focus-to: #04291f;
 }
 
 *,
@@ -126,15 +128,15 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(48rem 30rem at 8% -10%, rgba(219, 236, 201, 0.55), transparent 65%),
-    radial-gradient(38rem 26rem at 104% 18%, rgba(233, 228, 246, 0.38), transparent 70%),
+    radial-gradient(48rem 30rem at 8% -10%, rgba(16, 185, 129, 0.09), transparent 65%),
+    radial-gradient(38rem 26rem at 104% 18%, rgba(5, 150, 105, 0.055), transparent 70%),
     var(--bg);
 }
 
 :root[data-theme='dark'] body::before {
   background:
-    radial-gradient(48rem 30rem at 8% -10%, rgba(42, 76, 55, 0.32), transparent 65%),
-    radial-gradient(38rem 26rem at 104% 18%, rgba(66, 53, 84, 0.2), transparent 70%),
+    radial-gradient(48rem 30rem at 8% -10%, rgba(16, 185, 129, 0.1), transparent 65%),
+    radial-gradient(38rem 26rem at 104% 18%, rgba(5, 150, 105, 0.06), transparent 70%),
     var(--bg);
 }
 
@@ -352,9 +354,9 @@ a {
 }
 
 .btn-primary {
-  background: var(--brand-deep);
+  background: var(--brand);
   color: var(--on-brand);
-  box-shadow: 0 8px 18px rgba(23, 74, 53, 0.2);
+  box-shadow: 0 8px 18px rgba(4, 120, 87, 0.18);
 }
 
 :root[data-theme='dark'] .btn-primary {
@@ -363,13 +365,19 @@ a {
   box-shadow: none;
 }
 
+:root[data-theme='dark'] .btn-primary:hover {
+  background: var(--brand-deep);
+  color: var(--on-brand);
+}
+
 .btn-primary:hover {
-  background: var(--brand);
+  background: var(--brand-deep);
 }
 
 .btn-soft {
   background: var(--brand-soft);
   color: var(--brand-deep);
+  border-color: color-mix(in srgb, var(--brand) 14%, transparent);
 }
 
 :root[data-theme='dark'] .btn-soft {
@@ -377,7 +385,7 @@ a {
 }
 
 .btn-soft:hover {
-  background: var(--surface-3);
+  background: var(--accent-soft);
 }
 
 .btn-ghost {
@@ -462,7 +470,7 @@ a {
   gap: 12px;
   margin-top: 12px;
   padding-top: 12px;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--line-subtle);
   color: var(--muted);
   font-size: 11px;
 }
@@ -476,7 +484,7 @@ a {
   overflow: hidden;
   height: 7px;
   border-radius: 999px;
-  background: var(--surface-3);
+  background: color-mix(in srgb, var(--brand) 8%, var(--surface-3));
 }
 
 .progress-fill {

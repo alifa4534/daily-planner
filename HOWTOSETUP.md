@@ -130,11 +130,11 @@ dist/icons/                         # 192, 512, maskable and Apple touch icons
 
 The build takes a few seconds and prints `✓ built in ~2s` with `72 modules transformed`.
 
-Verified build output (JavaScript `316,455` bytes, CSS `63,620` bytes):
+Verified build output (JavaScript `316,455` bytes, CSS `64,407` bytes):
 
 ```
-141f9ab60a2908231fbe38ef5e8e020c5dca71590c254e914e02c7ec0f68c68b  dist/assets/index-CvwmjVWT.js
-0cf54ac9aa6644452acc2c38a4a2d35d533ba5c61fa4d095c8960c849ae80402  dist/assets/index-Dy0gfM7Z.css
+141f9ab60a2908231fbe38ef5e8e020c5dca71590c254e914e02c7ec0f68c68b  dist/assets/index-CWohqVs6.js
+cb3978eb620041c37dc24a4681338275bd5206bf7bdbf93384d9c067bd4aa2c1  dist/assets/index-CBj6LxIG.css
 ```
 
 If you change application source, these hashes change as well — that is expected.
@@ -412,7 +412,7 @@ grep -o 'my-daily-planner-[a-z0-9]*' dist/sw.js | head  # cache name with build 
 # 6. Asset hashes (unchanged source)
 sha256sum dist/assets/index-*.js dist/assets/index-*.css
 # 141f9ab60a2908231fbe38ef5e8e020c5dca71590c254e914e02c7ec0f68c68b  (JS, 316,455 bytes)
-# 0cf54ac9aa6644452acc2c38a4a2d35d533ba5c61fa4d095c8960c849ae80402  (CSS, 63,620 bytes)
+# cb3978eb620041c37dc24a4681338275bd5206bf7bdbf93384d9c067bd4aa2c1  (CSS, 64,407 bytes)
 
 # 7. Production preview responds
 npm run preview -- --port 4173 --strictPort &
