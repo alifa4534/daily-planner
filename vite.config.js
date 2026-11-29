@@ -7,6 +7,7 @@ import react from '@vitejs/plugin-react'
 function serviceWorkerPlugin() {
   let root = process.cwd()
   let outDir = 'dist'
+  let base = '/'
 
   return {
     name: 'daily-planner-service-worker',
@@ -14,6 +15,7 @@ function serviceWorkerPlugin() {
     configResolved(config) {
       root = config.root
       outDir = resolve(root, config.build.outDir)
+      base = config.base.endsWith('/') ? config.base : `${config.base}/`
     },
     closeBundle() {
       const files = []
@@ -31,8 +33,11 @@ function serviceWorkerPlugin() {
         .filter((file) => file !== '/sw.js' && !file.endsWith('.map'))
         .sort()
       // Fetch the app shell from the start URL so hosts that rewrite or
-      // redirect /index.html to / still precache successfully.
-      const precache = outputFiles.map((file) => (file === '/index.html' ? '/' : file))
+      // redirect index.html to the directory root still precache successfully.
+      // Every path carries the deploy base so the worker works from a sub-path.
+      const precache = outputFiles.map((file) =>
+        file === '/index.html' ? base : `${base}${file.slice(1)}`,
+      )
 
       const template = readFileSync(resolve(root, 'pwa/sw.js'), 'utf8')
       const hash = createHash('sha256')
@@ -44,6 +49,7 @@ function serviceWorkerPlugin() {
       const buildVersion = hash.digest('hex').slice(0, 12)
 
       const worker = template
+        .replaceAll('__BASE__', base)
         .replaceAll('__BUILD_VERSION__', buildVersion)
         .replaceAll('__PRECACHE__', JSON.stringify(precache, null, 2))
 
@@ -53,6 +59,9 @@ function serviceWorkerPlugin() {
 }
 
 export default defineConfig({
+  // The app is published as a GitHub Pages project site, so every emitted
+  // asset URL, the manifest and the service worker live under /daily-planner/.
+  base: '/daily-planner/',
   plugins: [react(), serviceWorkerPlugin()],
   server: {
     host: '0.0.0.0',

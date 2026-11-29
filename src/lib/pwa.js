@@ -1,13 +1,16 @@
 // Service workers are intentionally only registered in production: a worker
 // caching dev-server responses would break Vite's hot reload and give a stale
-// preview. Vite serves the same app at /. The worker never touches localStorage.
+// preview. Vite serves the same app under the deploy base (/daily-planner/ on
+// GitHub Pages). The worker never touches localStorage.
 export function registerServiceWorker() {
   if (!import.meta.env.PROD) return
   if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return
 
+  const base = import.meta.env.BASE_URL
+
   const register = () => {
     navigator.serviceWorker
-      .register('/sw.js', { scope: '/', updateViaCache: 'none' })
+      .register(`${base}sw.js`, { scope: base, updateViaCache: 'none' })
       .then((registration) => {
         const checkForUpdate = () => {
           if (document.visibilityState === 'visible') {

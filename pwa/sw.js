@@ -11,8 +11,10 @@ const CACHE_PREFIX = 'my-daily-planner-'
 const BUILD_VERSION = '__BUILD_VERSION__'
 const CACHE_NAME = `${CACHE_PREFIX}${BUILD_VERSION}`
 const PRECACHE = __PRECACHE__
-const INDEX_URL = '/'
-const OFFLINE_URL = '/offline.html'
+// The deploy base (for example '/daily-planner/'), filled in by the build.
+const BASE = '__BASE__'
+const INDEX_URL = BASE
+const OFFLINE_URL = `${BASE}offline.html`
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -87,9 +89,9 @@ self.addEventListener('fetch', (event) => {
   }
 
   if (
-    url.pathname.startsWith('/assets/') ||
-    url.pathname.startsWith('/icons/') ||
-    url.pathname === '/manifest.webmanifest' ||
+    url.pathname.startsWith(`${BASE}assets/`) ||
+    url.pathname.startsWith(`${BASE}icons/`) ||
+    url.pathname === `${BASE}manifest.webmanifest` ||
     url.pathname === OFFLINE_URL ||
     ['script', 'style', 'image', 'font', 'manifest'].includes(request.destination)
   ) {

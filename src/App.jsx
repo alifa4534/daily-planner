@@ -12,6 +12,7 @@ import { NotesView } from './components/NotesView.jsx'
 import { BackupView } from './components/BackupView.jsx'
 import { SettingsView } from './components/SettingsView.jsx'
 import { HelpView } from './components/HelpView.jsx'
+import { LandingPage } from './components/LandingPage.jsx'
 import { PageHeader } from './components/PageHeader.jsx'
 import { TasksPanel } from './components/TasksPanel.jsx'
 import { TaskFormDialog } from './components/TaskFormDialog.jsx'
@@ -45,6 +46,16 @@ import { useFocusTimer } from './hooks/useFocusTimer.js'
 
 const TOAST_DURATION = 4000
 
+/**
+ * The public landing page lives at the bare URL. Any hash (including an
+ * unrecognised one) opens the planner, so existing deep links keep working.
+ */
+function isLandingRoute() {
+  if (typeof window === 'undefined') return true
+  const hash = window.location.hash
+  return hash === '' || hash === '#' || hash === '#/'
+}
+
 function viewFromHash() {
   if (typeof window === 'undefined') return 'home'
   const id = window.location.hash.replace(/^#\/?/, '')
@@ -67,6 +78,7 @@ export default function App() {
   const [habits, setHabits] = useState(loadHabits)
   const [now, setNow] = useState(() => new Date())
   const [view, setView] = useState(viewFromHash)
+  const [landing, setLanding] = useState(isLandingRoute)
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [formTask, setFormTask] = useState(undefined)
@@ -128,6 +140,7 @@ export default function App() {
   useEffect(() => {
     function syncView() {
       setView(viewFromHash())
+      setLanding(isLandingRoute())
     }
     window.addEventListener('popstate', syncView)
     window.addEventListener('hashchange', syncView)
@@ -386,6 +399,10 @@ export default function App() {
       />
     </div>
   )
+
+  if (landing) {
+    return <LandingPage />
+  }
 
   return (
     <div className="app">
