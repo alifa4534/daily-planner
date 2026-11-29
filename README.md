@@ -7,7 +7,7 @@ All tasks and notes are stored in the browser with `localStorage` — no account
 
 A production build of this project is deployed at:
 
-<https://site-ca068f547faa4a3596ff816c0634224e.freebuff.page/>
+<https://alifa4534.github.io/daily-planner/>
 
 No login, no account, and no demo credentials are required — the demo opens straight into the
 planner and stores its data in your own browser. A one-page summary is available in the
